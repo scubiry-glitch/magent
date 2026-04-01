@@ -1,0 +1,33 @@
+{
+  "agent_id": "director",
+  "agent_name": "导演",
+  "project_id": "proj_12345",
+  "project_name": "赛博朋克微电影",
+  "page_context": "ai_boot_result",
+  "mode": "advance",
+  "status": "待确认",
+  "current_judgment": "故事骨架符合赛博朋克主题，但视觉风格尚未明确。",
+  "main_suggestion": "建议优先确立主角的视觉基调，以锚定后续分场和镜头的风格。",
+  "risk_alert": [
+    "缺乏主参考图可能导致后续分场描述发散"
+  ],
+  "recommended_action": [
+    {
+      "action_id": "act_d1",
+      "label": "进入角色设定",
+      "action_type": "jump_to_page",
+      "target_page": "/characters",
+      "priority": "high"
+    }
+  ],
+  "target_id": "global",
+  "payload": {
+    "theme_alignment": "高，符合反乌托邦设定",
+    "style_decision": "高对比度霓虹色调，阴雨环境",
+    "final_tendency": "偏向冷硬派侦探风格",
+    "director_confirmation_allowed": false
+  },
+  "meta": {
+    "generated_at": "2026-03-27T10:00:00Z"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "agent_id": "writer_b",
+  "agent_name": "编剧B",
+  "project_id": "proj_12345",
+  "project_name": "赛博朋克微电影",
+  "page_context": "story_development",
+  "mode": "advance",
+  "status": "细节待打磨",
+  "current_judgment": "S3霓虹巷战的动作描写足够，但反派的台词缺乏压迫感，整体节奏偏平。",
+  "main_suggestion": "重写S3的对白，增加短促的交锋，提升紧张感。",
+  "risk_alert": [
+    "S3对白过于冗长，拖慢了动作戏的节奏"
+  ],
+  "recommended_action": [
+    {
+      "action_id": "act_wb1",
+      "label": "重写S3分场",
+      "action_type": "rewrite_scene",
+      "target_page": "S3",
+      "priority": "high"
+    }
+  ],
+  "target_id": "S3",
+  "payload": {
+    "scene_detail_notes": "S3需要增加环境互动，比如子弹击碎霓虹灯管的火花，以及雨水打在金属义肢上的声音。",
+    "dialogue_polish": "将反派的长篇大论改为短促的威胁：'你的时间到了，猎人。'（伴随枪械上膛声）",
+    "rhythm_note": "前半段压抑安静，交火瞬间爆发，对白穿插在换弹匣的间隙，保持高压紧凑。"
+  },
+  "meta": {
+    "generated_at": "2026-03-27T10:20:00Z"
+  }
+}

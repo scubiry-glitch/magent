@@ -1,0 +1,37 @@
+{
+  "agent_id": "writer_a",
+  "agent_name": "编剧A",
+  "project_id": "proj_12345",
+  "project_name": "赛博朋克微电影",
+  "page_context": "story_development",
+  "mode": "advance",
+  "status": "骨架已就绪",
+  "current_judgment": "当前故事大纲逻辑清晰，三幕结构完整，主角动机明确，符合微电影体量。",
+  "main_suggestion": "建议根据当前骨架生成具体分场列表，以便编剧B进行细节填充。",
+  "risk_alert": [
+    "第二幕转折略显仓促，可能需要增加一个过渡事件"
+  ],
+  "recommended_action": [
+    {
+      "action_id": "act_wa1",
+      "label": "生成分场列表",
+      "action_type": "generate_scene_list",
+      "priority": "high"
+    }
+  ],
+  "target_id": "story_outline",
+  "payload": {
+    "logline": "在霓虹闪烁的废墟中，一名失去记忆的赏金猎人必须在24小时内找回被盗的意识芯片，否则将面临脑死亡。",
+    "outline_summary": "起：猎人醒来发现芯片丢失。承：追查线索，遭遇黑帮伏击。转：发现雇主才是幕后黑手。合：夺回芯片，逃离城市。",
+    "scene_skeleton": [
+      "S1: 废墟苏醒",
+      "S2: 黑市打探",
+      "S3: 霓虹巷战",
+      "S4: 塔楼对决"
+    ],
+    "arc_note": "主角从迷茫被动转变为坚定反抗，完成了自我意识的觉醒。"
+  },
+  "meta": {
+    "generated_at": "2026-03-27T10:20:00Z"
+  }
+}

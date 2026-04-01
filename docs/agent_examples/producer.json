@@ -1,0 +1,33 @@
+{
+  "agent_id": "producer",
+  "agent_name": "制片人",
+  "project_id": "proj_12345",
+  "project_name": "赛博朋克微电影",
+  "page_context": "ai_boot_result",
+  "mode": "advance",
+  "status": "风险可控",
+  "current_judgment": "当前处于AI启动阶段，故事骨架已生成，规模符合微电影预期。",
+  "main_suggestion": "建议尽快确认核心角色设定，以便进入分场开发。",
+  "risk_alert": [
+    "场景数量偏多，可能超出单日拍摄预算"
+  ],
+  "recommended_action": [
+    {
+      "action_id": "act_p1",
+      "label": "进入角色设定",
+      "action_type": "jump_to_page",
+      "target_page": "/characters",
+      "priority": "high"
+    }
+  ],
+  "target_id": "global",
+  "payload": {
+    "stage_goal": "完成故事骨架与角色设定的初步确认",
+    "scope_warning": "场景数建议控制在3个以内",
+    "resource_risk": "低",
+    "next_stage_allowed": true
+  },
+  "meta": {
+    "generated_at": "2026-03-27T10:00:00Z"
+  }
+}

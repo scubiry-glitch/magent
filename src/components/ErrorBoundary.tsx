@@ -1,93 +1,137 @@
 /**
- * ErrorBoundary — 全局 React 错误边界
- * 防止组件渲染错误导致白屏
- *
- * 注意：由于 React 19 + Vite 的类型兼容性问题，使用简化的函数式实现
+ * ErrorBoundary — React 19 兼容版全局错误边界
+ * 使用 class component + getDerivedStateFromError，是 React 目前最稳定的错误捕获方式
  */
-import React, { ReactNode } from 'react';
+import React, { Component, ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;
+  fallback?: ReactNode;
 }
 
-interface ErrorFallbackProps {
+interface State {
+  hasError: boolean;
   error: Error | null;
-  onReset: () => void;
-  onClearData: () => void;
 }
 
-function ErrorFallback({ error, onReset, onClearData }: ErrorFallbackProps) {
-  const errorMsg = error?.message || '发生了未知错误';
+export class ErrorBoundary extends Component<Props, State> {
+  constructor(props: Props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
 
-  return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center p-8">
-      <div className="max-w-lg w-full bg-zinc-900 border border-red-900/50 rounded-xl p-8 text-center space-y-6">
-        <div className="w-16 h-16 rounded-full bg-red-900/30 border border-red-800/50 flex items-center justify-center mx-auto">
-          <svg className="w-8 h-8 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-        </div>
-        <div>
-          <h2 className="text-xl font-semibold text-zinc-100">渲染出错了</h2>
-          <p className="text-sm text-zinc-400 mt-2">{errorMsg}</p>
-        </div>
-        <div className="flex flex-col gap-3">
-          <button
-            onClick={onReset}
-            className="w-full px-4 py-2.5 bg-zinc-800 hover:bg-zinc-700 text-white rounded-lg text-sm font-medium transition-colors"
-          >
-            重试
-          </button>
-          <button
-            onClick={onClearData}
-            className="w-full px-4 py-2.5 bg-red-900/30 hover:bg-red-900/50 text-red-400 border border-red-900/50 rounded-lg text-sm font-medium transition-colors"
-          >
-            清除损坏的本地数据并重启
-          </button>
-          <p className="text-[10px] text-zinc-600">
-            清除数据会删除本地存储的项目，但不会删除已导出的文件。
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
+  static getDerivedStateFromError(error: Error): State {
+    return { hasError: true, error };
+  }
 
-// 简化版错误边界，使用 state hook
-export function ErrorBoundary({ children }: Props) {
-  const [error, setError] = React.useState<Error | null>(null);
-  const [key, setKey] = React.useState(0);
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
+    console.error('[ErrorBoundary] Caught error:', error);
+    console.error('[ErrorBoundary] Component stack:', info.componentStack);
+  }
 
-  const handleReset = () => {
-    setError(null);
-    setKey(k => k + 1);
+  handleReset = () => {
+    this.setState({ hasError: false, error: null });
   };
 
-  const handleClearData = () => {
+  handleClearData = () => {
     try {
       localStorage.removeItem('ai-director-studio-v02');
     } catch {
       // ignore
     }
-    setError(null);
-    setKey(k => k + 1);
+    this.setState({ hasError: false, error: null });
     window.location.href = '/';
   };
 
-  if (error) {
-    return (
-      <ErrorFallback
-        error={error}
-        onReset={handleReset}
-        onClearData={handleClearData}
-      />
-    );
-  }
+  render() {
+    if (this.state.hasError) {
+      const errorMsg = this.state.error?.message || '发生了未知错误';
 
-  // 使用 key 强制重新挂载来重置状态
-  return (
-    <React.Fragment key={key}>
-      {children}
-    </React.Fragment>
-  );
+      if (this.props.fallback) {
+        return this.props.fallback;
+      }
+
+      return (
+        <div style={{
+          minHeight: '100vh',
+          backgroundColor: '#09090b',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '2rem',
+          fontFamily: 'system-ui, -apple-system, sans-serif',
+          color: '#e4e4e7',
+        }}>
+          <div style={{
+            maxWidth: '28rem',
+            width: '100%',
+            backgroundColor: '#18181b',
+            border: '1px solid #3f3f46',
+            borderRadius: '0.75rem',
+            padding: '2rem',
+            textAlign: 'center',
+          }}>
+            <div style={{
+              width: '4rem',
+              height: '4rem',
+              borderRadius: '9999px',
+              backgroundColor: '#7f1d1d',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: '0 auto 1.5rem',
+              fontSize: '1.5rem',
+            }}>
+              !
+            </div>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '0.5rem' }}>
+              渲染出错了
+            </h2>
+            <p style={{ fontSize: '0.875rem', color: '#a1a1aa', marginBottom: '1.5rem' }}>
+              {errorMsg}
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <button
+                onClick={this.handleReset}
+                style={{
+                  width: '100%',
+                  padding: '0.625rem 1rem',
+                  backgroundColor: '#27272a',
+                  color: '#fafafa',
+                  borderRadius: '0.5rem',
+                  fontSize: '0.875rem',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  border: 'none',
+                }}
+              >
+                重试
+              </button>
+              <button
+                onClick={this.handleClearData}
+                style={{
+                  width: '100%',
+                  padding: '0.625rem 1rem',
+                  backgroundColor: 'rgba(127, 29, 29, 0.3)',
+                  color: '#fca5a5',
+                  borderRadius: '0.5rem',
+                  fontSize: '0.875rem',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  border: '1px solid rgba(127, 29, 29, 0.5)',
+                }}
+              >
+                清除损坏的本地数据并重启
+              </button>
+              <p style={{ fontSize: '0.625rem', color: '#52525b' }}>
+                清除数据会删除本地存储的项目，但不会删除已导出的文件。
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
 }

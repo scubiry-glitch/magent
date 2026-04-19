@@ -89,8 +89,8 @@ export function ProjectList() {
           </div>
         </div>
 
-        {/* V6: 持久化状态 */}
-        {currentProject && (
+        {/* V6: 持久化状态 — 仅当有当前项目时显示 */}
+        {currentProjectId && currentProject && (
           <div className="space-y-3">
             <PersistenceStatusBanner />
             <ProjectFileActions />

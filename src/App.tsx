@@ -74,38 +74,27 @@ export default function App() {
 
   // 等待 Zustand hydrate 完成
   useEffect(() => {
-    const checkHydrated = () => {
-      // Zustand 使用 persist 时，通过检查 localStorage 是否已加载来判断 hydrate 是否完成
-      try {
-        const raw = localStorage.getItem('ai-director-studio-v02');
-        if (raw !== undefined) {
+    // 策略1：监听 store 的 projects 被填充（Zustand persist rehydrate 完成）
+    const unsub = useAppStore.subscribe(
+      (state) => state.projects,
+      (projects) => {
+        if (projects !== undefined) {
           setHydrated(true);
         }
-      } catch {
-        // localStorage 不可用，强制显示
-        setHydrated(true);
       }
-    };
+    );
 
-    // 延迟检查，确保 React 初始渲染已完成
-    const timer = requestAnimationFrame(() => {
-      requestAnimationFrame(checkHydrated);
-    });
-
-    // 也监听 store 的状态变化
-    const unsub = useAppStore.subscribe((state) => {
-      // 只要 projects 被填充了，说明 hydrate 完成了
-      if (state.projects !== undefined) {
-        setHydrated(true);
-      }
-    });
-
-    // 超时保护：最多等待 3 秒
+    // 策略2：超时兜底（防止 rehydrate 事件不触发）
     const timeout = setTimeout(() => setHydrated(true), 3000);
+
+    // 策略3：立即检查当前状态（若已恢复则无需等待）
+    const currentProjects = useAppStore.getState().projects;
+    if (currentProjects !== undefined) {
+      setHydrated(true);
+    }
 
     return () => {
       clearTimeout(timeout);
-      cancelAnimationFrame(timer);
       unsub();
     };
   }, []);

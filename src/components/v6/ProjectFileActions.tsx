@@ -1,10 +1,13 @@
 import { useAppStore } from '../../store';
 import { Download, Upload, FileArchive } from 'lucide-react';
+import type { Project } from '../../types';
 
 export function ProjectFileActions() {
   const store = useAppStore.getState();
+  const currentProject = store.currentProject;
 
   const handleExport = () => {
+    if (!currentProject) return;
     try {
       const { blob, fileName } = store.exportProjectFile();
       const url = URL.createObjectURL(blob);
@@ -24,12 +27,15 @@ export function ProjectFileActions() {
     try {
       const text = await file.text();
       const data = JSON.parse(text);
-      store.importProjectFile(data.manifest, data);
+      const manifest = data.manifest as Record<string, unknown>;
+      store.importProjectFile(manifest, data);
       window.location.href = '/import-result';
     } catch (err) {
       console.error('[V6] Import failed:', err);
     }
   };
+
+  if (!currentProject) return null;
 
   return (
     <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 flex items-center gap-3">
